@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:19:44.000Z",
+  "raw": "{\n  \"title\": \"5학년 걷기 활동 안내\",\n  \"grades\": [\"5\"],\n  \"sourceText\": \"붙여넣은 공지 원문\",\n  \"items\": [\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"5\"],\n      \"label\": \"물병\",\n      \"evidence\": \"준비물: 물병\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"meeting\",\n      \"grades\": [\"5\"],\n      \"label\": \"운동장 집합\",\n      \"evidence\": \"2026년 12월 15일 오전 9시에 운동장에서 모입니다.\",\n      \"dateText\": \"2026년 12월 15일\",\n      \"timeText\": \"오전 9시\"\n    },\n    {\n      \"kind\": \"condition\",\n      \"grades\": [\"5\"],\n      \"label\": \"비가 오면 교실 활동으로 변경\",\n      \"evidence\": \"비가 오면 걷기는 취소하고 교실 활동으로 바꿉니다.\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"5\"],\n      \"label\": \"색연필\",\n      \"evidence\": \"교실 활동에는 색연필이 필요합니다.\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    }\n  ]\n}"
+}

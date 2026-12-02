@@ -1,0 +1,62 @@
+{
+  "title": "1학년 돌봄 만들기 안내",
+  "grades": [
+    "1"
+  ],
+  "sourceText": "1학년 돌봄 만들기 안내\n작성일: 2026-12-02\n대상: 1학년\n준비물: 색종이\n내일 오후 3시 30분까지 참가 여부를 회신해 주세요.\n모레 오후 2시에 돌봄교실에서 모입니다.",
+  "referenceDate": "2026-12-02",
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "1"
+      ],
+      "label": "색종이",
+      "evidence": "준비물: 색종이",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 38,
+        "end": 46
+      }
+    },
+    {
+      "kind": "reply",
+      "grades": [
+        "1"
+      ],
+      "label": "참가 여부 회신",
+      "evidence": "내일 오후 3시 30분까지 참가 여부를 회신해 주세요.",
+      "dateText": "내일",
+      "timeText": "오후 3시 30분",
+      "span": {
+        "start": 47,
+        "end": 77
+      },
+      "schedule": {
+        "date": "2026-12-03",
+        "time": "15:30",
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "1"
+      ],
+      "label": "돌봄교실 집합",
+      "evidence": "모레 오후 2시에 돌봄교실에서 모입니다.",
+      "dateText": "모레",
+      "timeText": "오후 2시",
+      "span": {
+        "start": 78,
+        "end": 100
+      },
+      "schedule": {
+        "date": "2026-12-04",
+        "time": "14:00",
+        "status": "ready"
+      }
+    }
+  ]
+}

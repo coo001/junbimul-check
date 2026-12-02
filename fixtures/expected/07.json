@@ -1,0 +1,38 @@
+{
+  "title": "전 학년 도서 반납 안내",
+  "grades": [
+    "all"
+  ],
+  "sourceText": "전 학년 도서 반납 안내\n대상: 전 학년\n준비물: 대출 도서, 도서 가방\n별도 회신은 필요 없습니다.",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "all"
+      ],
+      "label": "대출 도서",
+      "evidence": "준비물: 대출 도서, 도서 가방",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 23,
+        "end": 40
+      }
+    },
+    {
+      "kind": "supply",
+      "grades": [
+        "all"
+      ],
+      "label": "도서 가방",
+      "evidence": "준비물: 대출 도서, 도서 가방",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 23,
+        "end": 40
+      }
+    }
+  ]
+}

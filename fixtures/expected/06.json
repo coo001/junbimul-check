@@ -1,0 +1,59 @@
+{
+  "title": "저학년 미술 활동 안내",
+  "grades": [
+    "1",
+    "2",
+    "3"
+  ],
+  "sourceText": "저학년 미술 활동 안내\n대상: 1~3학년\n공통 준비물: 앞치마\n3학년은 풀도 가져오세요.\n2026-12-11 13:30에 미술실에서 모입니다.",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "all"
+      ],
+      "label": "앞치마",
+      "evidence": "공통 준비물: 앞치마",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 23,
+        "end": 34
+      }
+    },
+    {
+      "kind": "supply",
+      "grades": [
+        "3"
+      ],
+      "label": "풀",
+      "evidence": "3학년은 풀도 가져오세요.",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 35,
+        "end": 49
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "all"
+      ],
+      "label": "미술실 집합",
+      "evidence": "2026-12-11 13:30에 미술실에서 모입니다.",
+      "dateText": "2026-12-11",
+      "timeText": "13:30",
+      "span": {
+        "start": 50,
+        "end": 79
+      },
+      "schedule": {
+        "date": "2026-12-11",
+        "time": "13:30",
+        "status": "ready"
+      }
+    }
+  ]
+}

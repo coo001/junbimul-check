@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:23:37.000Z",
+  "raw": "{\n  \"title\": \"저학년 미술 활동 안내\",\n  \"grades\": [\"1\", \"2\", \"3\"],\n  \"sourceText\": \"붙여넣은 공지 원문\",\n  \"items\": [\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"all\"],\n      \"label\": \"앞치마\",\n      \"evidence\": \"공통 준비물: 앞치마\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"3\"],\n      \"label\": \"풀도\",\n      \"evidence\": \"3학년은 풀도 가져오세요.\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"meeting\",\n      \"grades\": [\"1\", \"2\", \"3\"],\n      \"label\": \"미술실 집합\",\n      \"evidence\": \"2026-12-11 13:30에 미술실에서 모입니다.\",\n      \"dateText\": \"2026-12-11\",\n      \"timeText\": \"13:30\"\n    }\n  ]\n}"
+}

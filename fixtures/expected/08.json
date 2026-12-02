@@ -1,0 +1,63 @@
+{
+  "title": "학년별 체험 신청 안내",
+  "grades": [
+    "2",
+    "6"
+  ],
+  "sourceText": "학년별 체험 신청 안내\n대상: 2학년, 6학년\n2학년 참가 회신 마감은 2026-12-08 16:00입니다.\n6학년 참가 회신 마감은 2026-12-09 17:30입니다.\n참가 희망자만 회신해 주세요.",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "reply",
+      "grades": [
+        "2"
+      ],
+      "label": "참가 회신",
+      "evidence": "2학년 참가 회신 마감은 2026-12-08 16:00입니다.",
+      "dateText": "2026-12-08",
+      "timeText": "16:00",
+      "span": {
+        "start": 26,
+        "end": 60
+      },
+      "schedule": {
+        "date": "2026-12-08",
+        "time": "16:00",
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "reply",
+      "grades": [
+        "6"
+      ],
+      "label": "참가 회신",
+      "evidence": "6학년 참가 회신 마감은 2026-12-09 17:30입니다.",
+      "dateText": "2026-12-09",
+      "timeText": "17:30",
+      "span": {
+        "start": 61,
+        "end": 95
+      },
+      "schedule": {
+        "date": "2026-12-09",
+        "time": "17:30",
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "condition",
+      "grades": [
+        "all"
+      ],
+      "label": "참가 희망자만 회신",
+      "evidence": "참가 희망자만 회신해 주세요.",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 96,
+        "end": 112
+      }
+    }
+  ]
+}

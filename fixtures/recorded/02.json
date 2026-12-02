@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:24:14.000Z",
+  "raw": "{\n  \"title\": \"3학년 과학 체험 안내\",\n  \"grades\": [\"3\"],\n  \"sourceText\": \"붙여넣은 공지 원문: 3학년 과학 체험 안내\\n대상: 3학년\\n준비물: 연필, 활동지\\n2026년 12월 14일 14:10에 과학실에서 모입니다.\",\n  \"items\": [\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"3\"],\n      \"label\": \"연필\",\n      \"evidence\": \"준비물: 연필, 활동지\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"3\"],\n      \"label\": \"활동지\",\n      \"evidence\": \"준비물: 연필, 활동지\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"meeting\",\n      \"grades\": [\"3\"],\n      \"label\": \"과학실에서 모입니다\",\n      \"evidence\": \"2026년 12월 14일 14:10에 과학실에서 모입니다.\",\n      \"dateText\": \"2026년 12월 14일\",\n      \"timeText\": \"14:10\"\n    }\n  ]\n}"
+}

@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:24:55.000Z",
+  "raw": "{\n  \"title\": \"1학년 돌봄 만들기 안내\",\n  \"grades\": [\"1\"],\n  \"sourceText\": \"붙여넣은 공지 원문\",\n  \"items\": [\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"1\"],\n      \"label\": \"색종이\",\n      \"evidence\": \"준비물: 색종이\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"reply\",\n      \"grades\": [\"1\"],\n      \"label\": \"내일 오후 3시 30분까지 참가 여부를 회신해 주세요.\",\n      \"evidence\": \"내일 오후 3시 30분까지 참가 여부를 회신해 주세요.\",\n      \"dateText\": \"내일\",\n      \"timeText\": \"오후 3시 30분\"\n    },\n    {\n      \"kind\": \"meeting\",\n      \"grades\": [\"1\"],\n      \"label\": \"모레 오후 2시에 돌봄교실에서 모입니다.\",\n      \"evidence\": \"모레 오후 2시에 돌봄교실에서 모입니다.\",\n      \"dateText\": \"모레\",\n      \"timeText\": \"오후 2시\"\n    }\n  ]\n}"
+}

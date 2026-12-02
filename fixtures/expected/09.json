@@ -1,0 +1,43 @@
+{
+  "title": "4학년 합창 연습 안내",
+  "grades": [
+    "4"
+  ],
+  "sourceText": "4학년 합창 연습 안내\n대상: 4학년\n준비물: 악보\n당일 오후 3시 20분에 음악실에서 모입니다.",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "4"
+      ],
+      "label": "악보",
+      "evidence": "준비물: 악보",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 21,
+        "end": 28
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "4"
+      ],
+      "label": "음악실 집합",
+      "evidence": "당일 오후 3시 20분에 음악실에서 모입니다.",
+      "dateText": "당일",
+      "timeText": "오후 3시 20분",
+      "span": {
+        "start": 29,
+        "end": 54
+      },
+      "schedule": {
+        "date": null,
+        "time": "15:20",
+        "status": "review"
+      }
+    }
+  ]
+}

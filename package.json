@@ -1,0 +1,31 @@
+{
+  "name": "junbimul-check",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx --test tests/*.test.ts",
+    "accuracy": "tsx scripts/accuracy.ts",
+    "accuracy:public": "tsx scripts/public-accuracy.ts",
+    "eval:gemini": "tsx scripts/gemini_eval.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^1.85.0",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.9.0"
+  }
+}

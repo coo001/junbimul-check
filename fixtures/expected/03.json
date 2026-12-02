@@ -1,0 +1,43 @@
+{
+  "title": "2학년 독서 모임 안내",
+  "grades": [
+    "2"
+  ],
+  "sourceText": "2학년 독서 모임 안내\n대상: 2학년\n준비물: 읽던 책\n다음 주 금요일까지 참가 여부를 회신해 주세요.\n모임 장소와 시간은 추후 안내합니다.",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "2"
+      ],
+      "label": "읽던 책",
+      "evidence": "준비물: 읽던 책",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 21,
+        "end": 30
+      }
+    },
+    {
+      "kind": "reply",
+      "grades": [
+        "2"
+      ],
+      "label": "참가 여부 회신",
+      "evidence": "다음 주 금요일까지 참가 여부를 회신해 주세요.",
+      "dateText": "다음 주 금요일",
+      "timeText": "",
+      "span": {
+        "start": 31,
+        "end": 57
+      },
+      "schedule": {
+        "date": null,
+        "time": null,
+        "status": "review"
+      }
+    }
+  ]
+}

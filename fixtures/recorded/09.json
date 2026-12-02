@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:27:16.000Z",
+  "raw": "{\n  \"title\": \"4학년 합창 연습 안내\",\n  \"grades\": [\"4\"],\n  \"sourceText\": \"4학년 합창 연습 안내\",\n  \"items\": [\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"4\"],\n      \"label\": \"악보\",\n      \"evidence\": \"준비물: 악보\",\n      \"dateText\": \"\",\n      \"timeText\": \"오후 3시 20분\"\n    },\n    {\n      \"kind\": \"meeting\",\n      \"grades\": [\"4\"],\n      \"label\": \"음악실에서 모입니다.\",\n      \"evidence\": \"당일 오후 3시 20분에 음악실에서 모입니다.\",\n      \"dateText\": \"\",\n      \"timeText\": \"오후 3시 20분\"\n    }\n  ]\n}"
+}

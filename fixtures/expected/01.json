@@ -1,0 +1,138 @@
+{
+  "title": "학년별 현장학습 안내",
+  "grades": [
+    "2",
+    "4"
+  ],
+  "sourceText": "학년별 현장학습 안내\n작성일 2026년 12월 2일\n대상: 2학년, 4학년\n2학년 준비물: 물병, 실내화\n4학년 준비물: 필기구, 색연필\n공통 회신: 12월 9일까지 참가 여부를 회신해 주세요.\n2학년 집합: 12월 10일 오전 8시 45분, 운동장\n4학년 집합: 12월 10일 오전 9시 10분, 운동장\n비가 오면 두 학년 모두 체육관에서 모입니다.",
+  "referenceDate": "2026-12-02",
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "2"
+      ],
+      "label": "물병",
+      "evidence": "2학년 준비물: 물병, 실내화",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 42,
+        "end": 58
+      }
+    },
+    {
+      "kind": "supply",
+      "grades": [
+        "2"
+      ],
+      "label": "실내화",
+      "evidence": "2학년 준비물: 물병, 실내화",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 42,
+        "end": 58
+      }
+    },
+    {
+      "kind": "supply",
+      "grades": [
+        "4"
+      ],
+      "label": "필기구",
+      "evidence": "4학년 준비물: 필기구, 색연필",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 59,
+        "end": 76
+      }
+    },
+    {
+      "kind": "supply",
+      "grades": [
+        "4"
+      ],
+      "label": "색연필",
+      "evidence": "4학년 준비물: 필기구, 색연필",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 59,
+        "end": 76
+      }
+    },
+    {
+      "kind": "reply",
+      "grades": [
+        "all"
+      ],
+      "label": "참가 여부 회신",
+      "evidence": "공통 회신: 12월 9일까지 참가 여부를 회신해 주세요.",
+      "dateText": "12월 9일",
+      "timeText": "",
+      "span": {
+        "start": 77,
+        "end": 108
+      },
+      "schedule": {
+        "date": "2026-12-09",
+        "time": null,
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "2"
+      ],
+      "label": "운동장 집합",
+      "evidence": "2학년 집합: 12월 10일 오전 8시 45분, 운동장",
+      "dateText": "12월 10일",
+      "timeText": "오전 8시 45분",
+      "span": {
+        "start": 109,
+        "end": 139
+      },
+      "schedule": {
+        "date": "2026-12-10",
+        "time": "08:45",
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "4"
+      ],
+      "label": "운동장 집합",
+      "evidence": "4학년 집합: 12월 10일 오전 9시 10분, 운동장",
+      "dateText": "12월 10일",
+      "timeText": "오전 9시 10분",
+      "span": {
+        "start": 140,
+        "end": 170
+      },
+      "schedule": {
+        "date": "2026-12-10",
+        "time": "09:10",
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "condition",
+      "grades": [
+        "all"
+      ],
+      "label": "우천 시 체육관 집합",
+      "evidence": "비가 오면 두 학년 모두 체육관에서 모입니다.",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 171,
+        "end": 196
+      }
+    }
+  ]
+}

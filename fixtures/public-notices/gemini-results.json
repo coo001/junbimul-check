@@ -1,0 +1,1404 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "runAt": "2026-12-02T11:08:17.701Z",
+  "overall": {
+    "count": 39,
+    "completed": 35,
+    "fields": {
+      "grades": {
+        "exact": 28,
+        "count": 39,
+        "positiveExact": 28,
+        "positiveCount": 37
+      },
+      "supplies": {
+        "exact": 31,
+        "count": 39,
+        "positiveExact": 13,
+        "positiveCount": 19
+      },
+      "deadlines": {
+        "exact": 33,
+        "count": 39,
+        "positiveExact": 17,
+        "positiveCount": 21
+      }
+    }
+  },
+  "bySuite": {
+    "public": {
+      "count": 26,
+      "completed": 23,
+      "fields": {
+        "grades": {
+          "exact": 17,
+          "count": 26,
+          "positiveExact": 17,
+          "positiveCount": 25
+        },
+        "supplies": {
+          "exact": 22,
+          "count": 26,
+          "positiveExact": 5,
+          "positiveCount": 8
+        },
+        "deadlines": {
+          "exact": 21,
+          "count": 26,
+          "positiveExact": 13,
+          "positiveCount": 16
+        }
+      }
+    },
+    "photo": {
+      "count": 3,
+      "completed": 3,
+      "fields": {
+        "grades": {
+          "exact": 2,
+          "count": 3,
+          "positiveExact": 2,
+          "positiveCount": 2
+        },
+        "supplies": {
+          "exact": 1,
+          "count": 3,
+          "positiveExact": 0,
+          "positiveCount": 2
+        },
+        "deadlines": {
+          "exact": 3,
+          "count": 3,
+          "positiveExact": 1,
+          "positiveCount": 1
+        }
+      }
+    },
+    "synthetic": {
+      "count": 10,
+      "completed": 9,
+      "fields": {
+        "grades": {
+          "exact": 9,
+          "count": 10,
+          "positiveExact": 9,
+          "positiveCount": 10
+        },
+        "supplies": {
+          "exact": 8,
+          "count": 10,
+          "positiveExact": 8,
+          "positiveCount": 9
+        },
+        "deadlines": {
+          "exact": 9,
+          "count": 10,
+          "positiveExact": 3,
+          "positiveCount": 4
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "01",
+      "title": "발명메이커 과정 모집",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6877879.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-26"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-26"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7858
+    },
+    {
+      "id": "02",
+      "title": "9월 늘봄학교 수강 신청",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6879729.do",
+      "suite": "public",
+      "expected": {
+        "grades": [],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-28"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-28"
+        ]
+      },
+      "correct": [
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7426
+    },
+    {
+      "id": "03",
+      "title": "공공데이터·AI 온라인 교육",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6884055.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-03"
+        ]
+      },
+      "actual": {
+        "grades": [],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-03"
+        ]
+      },
+      "correct": [
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7317
+    },
+    {
+      "id": "04",
+      "title": "건강한 돌봄놀이터 운영",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6887474.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7235
+    },
+    {
+      "id": "05",
+      "title": "지역수학체험한마당",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6898161.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7095
+    },
+    {
+      "id": "06",
+      "title": "찾아가는 심리상담 프로그램",
+      "url": "https://school.jbedu.kr/hyocheon/MABACCA/view/6900003.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-18"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-18"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7444
+    },
+    {
+      "id": "07",
+      "title": "전통문화체험 신청",
+      "url": "https://school.jbedu.kr/hyocheon/MABACCA/view/6910917.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-23"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 7334
+    },
+    {
+      "id": "08",
+      "title": "원어민 화상영어 4기 신청",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6916926.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-20"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "3"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-20"
+        ]
+      },
+      "correct": [
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7269
+    },
+    {
+      "id": "09",
+      "title": "고학년 자녀와 함께하는 과학 체험",
+      "url": "https://school.jbedu.kr/hyocheon/MABACCA/view/6932033.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-17",
+          "2026-10-31"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 7493
+    },
+    {
+      "id": "10",
+      "title": "수학체험버스 참가",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6937651.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-17"
+        ]
+      },
+      "actual": {
+        "grades": [],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-17"
+        ]
+      },
+      "correct": [
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7190
+    },
+    {
+      "id": "11",
+      "title": "전북수학체험한마당",
+      "url": "https://school.jbedu.kr/hyocheon/MABACCA/view/6943023.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7435
+    },
+    {
+      "id": "12",
+      "title": "2학년 체크리스트",
+      "url": "https://school.jbedu.kr/hyocheon/MABACCA/view/6958049.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 6898
+    },
+    {
+      "id": "13",
+      "title": "방송부 신입부원 모집",
+      "url": "https://school.jbedu.kr/hyocheon/MABACCA/view/6958507.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-04"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-04"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8035
+    },
+    {
+      "id": "14",
+      "title": "가을주말 뚝딱 공작소",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6962961.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-05"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-05"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7352
+    },
+    {
+      "id": "15",
+      "title": "겨울방학 돌봄 수요조사",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6972041.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-10"
+        ]
+      },
+      "actual": null,
+      "correct": [],
+      "error": "응답 추출 또는 형식 검증 실패",
+      "elapsedMs": 7542
+    },
+    {
+      "id": "16",
+      "title": "겨울방학 학습코칭 1:1 상담",
+      "url": "https://school.jbedu.kr/hyocheon/MABACCA/view/7001123.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-12-04"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-12-04"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7668
+    },
+    {
+      "id": "17",
+      "title": "초등 글로벌 인사이트 캠프",
+      "url": "https://school.jbedu.kr/dongsin4i/M010501/view/83137.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-07-20"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-07-20"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7424
+    },
+    {
+      "id": "18",
+      "title": "미래 교육 체험 부스 취소",
+      "url": "https://school.jbedu.kr/jeongeup/M010301/view/6978800.do",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7152
+    },
+    {
+      "id": "19",
+      "title": "3학년 10월 현장체험학습 안내",
+      "url": "https://school.jje.go.kr/hamdeok-e/na/ntt/selectNttInfo.do?mi=105120&nttSn=40757663",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "3"
+        ],
+        "supplies": [
+          "간식",
+          "개인물병",
+          "도시락",
+          "돗자리",
+          "운동화",
+          "활동하기편한복장"
+        ],
+        "deadlines": [
+          "2026-09-23"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "3"
+        ],
+        "supplies": [
+          "간식",
+          "개인물병",
+          "도시락",
+          "돗자리",
+          "운동화",
+          "활동하기편한복장"
+        ],
+        "deadlines": [
+          "2026-09-23"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8627
+    },
+    {
+      "id": "20",
+      "title": "학습준비물 목록 안내",
+      "url": "https://school.jje.go.kr/mulme/na/ntt/selectNttInfo.do?bbsId=118032&mi=112514&nttSn=40677728",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "supplies": [
+          "단소",
+          "리코더",
+          "멜로디언",
+          "수첩",
+          "실로폰",
+          "알림장",
+          "연필",
+          "일기장",
+          "종합장",
+          "줄넘기줄",
+          "지우개",
+          "캐스터네츠",
+          "탬버린",
+          "트라이앵글"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "deadlines"
+      ],
+      "elapsedMs": 7208
+    },
+    {
+      "id": "21",
+      "title": "3·4·5학년 생존수영교육 실시 안내",
+      "url": "https://school.jje.go.kr/j-samyang/na/ntt/selectNttInfo.do?mi=106790&nttSn=40746885",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "3",
+          "4",
+          "5"
+        ],
+        "supplies": [
+          "물안경",
+          "방수처리된보조가방",
+          "비닐봉지",
+          "수건",
+          "수영모",
+          "수영복"
+        ],
+        "deadlines": [
+          "2026-09-02"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "3",
+          "4",
+          "5"
+        ],
+        "supplies": [
+          "물안경",
+          "방수처리된보조가방",
+          "비닐봉지",
+          "수건",
+          "수영모",
+          "수영복"
+        ],
+        "deadlines": [
+          "2026-09-02"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8332
+    },
+    {
+      "id": "22",
+      "title": "2학년 10월 현장체험학습 안내",
+      "url": "https://school.jje.go.kr/namgwang/na/ntt/selectNttInfo.do?mi=112812&nttSn=40758556",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [
+          "간식",
+          "긴바지",
+          "도시락",
+          "돗자리",
+          "모자",
+          "물",
+          "비닐봉지"
+        ],
+        "deadlines": [
+          "2026-09-30"
+        ]
+      },
+      "actual": null,
+      "correct": [],
+      "error": "Gemini API HTTP 503",
+      "elapsedMs": 7114
+    },
+    {
+      "id": "23",
+      "title": "2026 교육3주체 한마음 공동체 체험활동 참가 안내",
+      "url": "https://school.jje.go.kr/oedo/na/ntt/selectNttInfo.do?bbsId=117246&mi=113682&nttSn=40764567",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [
+          "간식",
+          "개별도시락",
+          "돗자리",
+          "물"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [
+          "간식",
+          "개별도시락",
+          "돗자리",
+          "물"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8699
+    },
+    {
+      "id": "24",
+      "title": "5학년 인성수련 활동 안내",
+      "url": "https://school.jje.go.kr/donghwa/na/ntt/selectNttInfo.do?mi=102535&nttSn=40772894",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [
+          "개인물병또는텀블러",
+          "상비약",
+          "세면도구",
+          "수건",
+          "양말",
+          "여벌옷",
+          "운동화",
+          "필기도구"
+        ],
+        "deadlines": [
+          "2026-11-04"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [
+          "개인물병또는텀블러",
+          "상비약",
+          "세면도구",
+          "수건",
+          "양말",
+          "여벌옷",
+          "운동화",
+          "필기도구"
+        ],
+        "deadlines": [
+          "2026-11-04"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8841
+    },
+    {
+      "id": "25",
+      "title": "5학년 10월 31일 영재학급 수업 안내",
+      "url": "https://school.jje.go.kr/samsung-e/na/ntt/selectNttInfo.do?bbsId=120735&mi=115022&nttSn=40772777",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [
+          "개인물병",
+          "실내화",
+          "파일철",
+          "필기도구"
+        ],
+        "deadlines": []
+      },
+      "actual": null,
+      "correct": [],
+      "error": "Gemini API HTTP 503",
+      "elapsedMs": 7543
+    },
+    {
+      "id": "26",
+      "title": "2학년 주간학습안내 9월 21일~9월 25일",
+      "url": "https://school.jje.go.kr/inhwa/na/ntt/selectNttInfo.do?bbsId=113370&mi=106669&nttSn=40757036",
+      "suite": "public",
+      "expected": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [
+          "간식",
+          "개인용돗자리",
+          "도시락",
+          "물",
+          "비닐봉지"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [
+          "간식",
+          "개인용돗자리",
+          "도시락",
+          "물",
+          "비닐봉지"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8015
+    },
+    {
+      "id": "school",
+      "title": "학년별 겨울 현장학습 안내",
+      "suite": "photo",
+      "expected": {
+        "grades": [
+          "2",
+          "4"
+        ],
+        "supplies": [
+          "실내화",
+          "운동화"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "2",
+          "4"
+        ],
+        "supplies": [
+          "실내화"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "deadlines"
+      ],
+      "elapsedMs": 9433
+    },
+    {
+      "id": "care",
+      "title": "우유팩으로 만드는 겨울 동네",
+      "suite": "photo",
+      "expected": {
+        "grades": [
+          "1"
+        ],
+        "supplies": [
+          "우유팩3개"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1"
+        ],
+        "supplies": [
+          "깨끗한우유팩3개"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "deadlines"
+      ],
+      "elapsedMs": 8370
+    },
+    {
+      "id": "academy",
+      "title": "겨울 공개수업과 보충수업 안내",
+      "suite": "photo",
+      "expected": {
+        "grades": [],
+        "supplies": [],
+        "deadlines": [
+          "2026-12-11"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-12-11"
+        ]
+      },
+      "correct": [
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 9414
+    },
+    {
+      "id": "01",
+      "title": "다학년 현장학습",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "2",
+          "4"
+        ],
+        "supplies": [
+          "물병",
+          "색연필",
+          "실내화",
+          "필기구"
+        ],
+        "deadlines": [
+          "2026-12-09"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "2",
+          "4"
+        ],
+        "supplies": [
+          "물병",
+          "색연필",
+          "실내화",
+          "필기구"
+        ],
+        "deadlines": [
+          "2026-12-09"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 9599
+    },
+    {
+      "id": "02",
+      "title": "3학년 과학 체험",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "3"
+        ],
+        "supplies": [
+          "연필",
+          "활동지"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "3"
+        ],
+        "supplies": [
+          "연필",
+          "활동지"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7196
+    },
+    {
+      "id": "03",
+      "title": "기준일 없는 회신",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [
+          "읽던책"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [
+          "읽던책"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7375
+    },
+    {
+      "id": "04",
+      "title": "작성일 기준 상대 날짜",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "1"
+        ],
+        "supplies": [
+          "색종이"
+        ],
+        "deadlines": [
+          "2026-12-03"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1"
+        ],
+        "supplies": [
+          "색종이"
+        ],
+        "deadlines": [
+          "2026-12-03"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7640
+    },
+    {
+      "id": "05",
+      "title": "우천 시 활동 변경",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [
+          "물병"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [
+          "물병",
+          "색연필"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "deadlines"
+      ],
+      "elapsedMs": 10431
+    },
+    {
+      "id": "06",
+      "title": "학년 범위와 공통 물품",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3"
+        ],
+        "supplies": [
+          "앞치마",
+          "풀"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3"
+        ],
+        "supplies": [
+          "앞치마",
+          "풀"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8197
+    },
+    {
+      "id": "07",
+      "title": "전 학년 준비물만",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [
+          "대출도서",
+          "도서가방"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [
+          "대출도서",
+          "도서가방"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7350
+    },
+    {
+      "id": "08",
+      "title": "학년별 다른 회신 마감",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "2",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-12-08",
+          "2026-12-09"
+        ]
+      },
+      "actual": null,
+      "correct": [],
+      "error": "Gemini API HTTP 503",
+      "elapsedMs": 6928
+    },
+    {
+      "id": "09",
+      "title": "날짜 없이 집합 시간만",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "4"
+        ],
+        "supplies": [
+          "악보"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "4"
+        ],
+        "supplies": [
+          "악보"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7833
+    },
+    {
+      "id": "10",
+      "title": "날짜만 정해진 회신",
+      "suite": "synthetic",
+      "expected": {
+        "grades": [
+          "6"
+        ],
+        "supplies": [
+          "관람기록장"
+        ],
+        "deadlines": [
+          "2026-12-18"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "6"
+        ],
+        "supplies": [
+          "관람기록장"
+        ],
+        "deadlines": [
+          "2026-12-18"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 7720
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "5학년 걷기 활동 안내",
+  "grades": [
+    "5"
+  ],
+  "sourceText": "5학년 걷기 활동 안내\n대상: 5학년\n준비물: 물병\n2026년 12월 15일 오전 9시에 운동장에서 모입니다.\n비가 오면 걷기는 취소하고 교실 활동으로 바꿉니다.\n교실 활동에는 색연필이 필요합니다.",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "5"
+      ],
+      "label": "물병",
+      "evidence": "준비물: 물병",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 21,
+        "end": 28
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "5"
+      ],
+      "label": "운동장 집합",
+      "evidence": "2026년 12월 15일 오전 9시에 운동장에서 모입니다.",
+      "dateText": "2026년 12월 15일",
+      "timeText": "오전 9시",
+      "span": {
+        "start": 29,
+        "end": 61
+      },
+      "schedule": {
+        "date": "2026-12-15",
+        "time": "09:00",
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "condition",
+      "grades": [
+        "5"
+      ],
+      "label": "우천 시 교실 활동으로 변경",
+      "evidence": "비가 오면 걷기는 취소하고 교실 활동으로 바꿉니다.",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 62,
+        "end": 90
+      }
+    },
+    {
+      "kind": "condition",
+      "grades": [
+        "5"
+      ],
+      "label": "교실 활동 시 색연필 준비",
+      "evidence": "교실 활동에는 색연필이 필요합니다.",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 91,
+        "end": 110
+      }
+    }
+  ]
+}

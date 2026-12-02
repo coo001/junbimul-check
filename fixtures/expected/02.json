@@ -1,0 +1,57 @@
+{
+  "title": "3학년 과학 체험 안내",
+  "grades": [
+    "3"
+  ],
+  "sourceText": "3학년 과학 체험 안내\n대상: 3학년\n준비물: 연필, 활동지\n2026년 12월 14일 14:10에 과학실에서 모입니다.",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "supply",
+      "grades": [
+        "3"
+      ],
+      "label": "연필",
+      "evidence": "준비물: 연필, 활동지",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 21,
+        "end": 33
+      }
+    },
+    {
+      "kind": "supply",
+      "grades": [
+        "3"
+      ],
+      "label": "활동지",
+      "evidence": "준비물: 연필, 활동지",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 21,
+        "end": 33
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "3"
+      ],
+      "label": "과학실 집합",
+      "evidence": "2026년 12월 14일 14:10에 과학실에서 모입니다.",
+      "dateText": "2026년 12월 14일",
+      "timeText": "14:10",
+      "span": {
+        "start": 34,
+        "end": 66
+      },
+      "schedule": {
+        "date": "2026-12-14",
+        "time": "14:10",
+        "status": "ready"
+      }
+    }
+  ]
+}

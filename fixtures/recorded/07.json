@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:26:38.000Z",
+  "raw": "{\n  \"title\": \"전 학년 도서 반납 안내\",\n  \"grades\": [\"all\"],\n  \"sourceText\": \"전 학년 도서 반납 안내\",\n  \"items\": [\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"all\"],\n      \"label\": \"대출 도서\",\n      \"evidence\": \"준비물: 대출 도서, 도서 가방\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"all\"],\n      \"label\": \"도서 가방\",\n      \"evidence\": \"준비물: 대출 도서, 도서 가방\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    }\n  ]\n}"
+}

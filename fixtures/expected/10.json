@@ -1,0 +1,62 @@
+{
+  "title": "6학년 전시 관람 안내",
+  "grades": [
+    "6"
+  ],
+  "sourceText": "6학년 전시 관람 안내\n대상: 6학년\n2026년 12월 18일까지 관람 여부를 회신해 주세요.\n집합 날짜는 2026년 12월 21일이며 시간은 추후 안내합니다.\n준비물: 관람 기록장",
+  "referenceDate": null,
+  "items": [
+    {
+      "kind": "reply",
+      "grades": [
+        "6"
+      ],
+      "label": "관람 여부 회신",
+      "evidence": "2026년 12월 18일까지 관람 여부를 회신해 주세요.",
+      "dateText": "2026년 12월 18일",
+      "timeText": "",
+      "span": {
+        "start": 21,
+        "end": 52
+      },
+      "schedule": {
+        "date": "2026-12-18",
+        "time": null,
+        "status": "ready"
+      }
+    },
+    {
+      "kind": "meeting",
+      "grades": [
+        "6"
+      ],
+      "label": "전시 관람 집합",
+      "evidence": "집합 날짜는 2026년 12월 21일이며 시간은 추후 안내합니다.",
+      "dateText": "2026년 12월 21일",
+      "timeText": "추후 안내",
+      "span": {
+        "start": 53,
+        "end": 89
+      },
+      "schedule": {
+        "date": "2026-12-21",
+        "time": null,
+        "status": "review"
+      }
+    },
+    {
+      "kind": "supply",
+      "grades": [
+        "6"
+      ],
+      "label": "관람 기록장",
+      "evidence": "준비물: 관람 기록장",
+      "dateText": "",
+      "timeText": "",
+      "span": {
+        "start": 90,
+        "end": 101
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:27:30.000Z",
+  "raw": "{\n  \"title\": \"6학년 전시 관람 안내\",\n  \"grades\": [\"6\"],\n  \"sourceText\": \"붙여넣은 공지 원문: 6학년 전시 관람 안내\\n대상: 6학년\\n2026년 12월 18일까지 관람 여부를 회신해 주세요.\\n집합 날짜는 2026년 12월 21일이며 시간은 추후 안내합니다.\\n준비물: 관람 기록장\",\n  \"items\": [\n    {\n      \"kind\": \"reply\",\n      \"grades\": [\"6\"],\n      \"label\": \"2026년 12월 18일까지 관람 여부를 회신해 주세요.\",\n      \"evidence\": \"2026년 12월 18일까지 관람 여부를 회신해 주세요.\",\n      \"dateText\": \"2026년 12월 18일\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"meeting\",\n      \"grades\": [\"6\"],\n      \"label\": \"2026년 12월 21일\",\n      \"evidence\": \"집합 날짜는 2026년 12월 21일이며 시간은 추후 안내합니다.\",\n      \"dateText\": \"2026년 12월 21일\",\n      \"timeText\": \"추후 안내\"\n    },\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"6\"],\n      \"label\": \"관람 기록장\",\n      \"evidence\": \"준비물: 관람 기록장\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    }\n  ]\n}"
+}

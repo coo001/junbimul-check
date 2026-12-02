@@ -1,0 +1,650 @@
+{
+  "model": "qwen3-vl:4b-instruct",
+  "count": 20,
+  "completed": 19,
+  "totals": {
+    "grades": 16,
+    "supplies": 18,
+    "deadlines": 9
+  },
+  "positive": {
+    "grades": {
+      "exact": 16,
+      "count": 19
+    },
+    "supplies": {
+      "exact": 1,
+      "count": 2
+    },
+    "deadlines": {
+      "exact": 3,
+      "count": 13
+    }
+  },
+  "evidence": {
+    "matched": 56,
+    "items": 56
+  },
+  "details": [
+    {
+      "id": "01",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-26"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-24"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 53742
+    },
+    {
+      "id": "02",
+      "expected": {
+        "grades": [],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-28"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "supplies"
+      ],
+      "elapsedMs": 32926
+    },
+    {
+      "id": "03",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-03"
+        ]
+      },
+      "actual": {
+        "grades": [],
+        "supplies": [],
+        "deadlines": [
+          "2026-08-27"
+        ]
+      },
+      "correct": [
+        "supplies"
+      ],
+      "elapsedMs": 14458
+    },
+    {
+      "id": "04",
+      "expected": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 27365
+    },
+    {
+      "id": "05",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 14244
+    },
+    {
+      "id": "06",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-18"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-04"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 20201
+    },
+    {
+      "id": "07",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-23"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-09-15"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 15499
+    },
+    {
+      "id": "08",
+      "expected": {
+        "grades": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-20"
+        ]
+      },
+      "error": "[\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"grades\"\n    ],\n    \"message\": \"중복 학년 또는 공통 표기가 올바르지 않습니다.\"\n  }\n]",
+      "elapsedMs": 17124
+    },
+    {
+      "id": "09",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-17",
+          "2026-10-31"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 12256
+    },
+    {
+      "id": "10",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-17"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-10-05"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 8030
+    },
+    {
+      "id": "11",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 17226
+    },
+    {
+      "id": "12",
+      "expected": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 2611
+    },
+    {
+      "id": "13",
+      "expected": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-04"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 14577
+    },
+    {
+      "id": "14",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-05"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 22910
+    },
+    {
+      "id": "15",
+      "expected": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-10"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-11-10"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 12164
+    },
+    {
+      "id": "16",
+      "expected": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-12-04"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies"
+      ],
+      "elapsedMs": 23264
+    },
+    {
+      "id": "17",
+      "expected": {
+        "grades": [
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-07-20"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-07-20"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 11941
+    },
+    {
+      "id": "18",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 8259
+    },
+    {
+      "id": "19",
+      "expected": {
+        "grades": [
+          "3"
+        ],
+        "supplies": [
+          "간식",
+          "개인물병",
+          "도시락",
+          "돗자리",
+          "운동화",
+          "활동하기편한복장"
+        ],
+        "deadlines": [
+          "2026-09-23"
+        ]
+      },
+      "actual": {
+        "grades": [
+          "3"
+        ],
+        "supplies": [
+          "간식",
+          "개인물병",
+          "도시락",
+          "돗자리",
+          "운동화",
+          "활동하기편한복장"
+        ],
+        "deadlines": [
+          "2026-09-23"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 44509
+    },
+    {
+      "id": "20",
+      "expected": {
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "supplies": [
+          "단소",
+          "리코더",
+          "멜로디언",
+          "수첩",
+          "실로폰",
+          "알림장",
+          "연필",
+          "일기장",
+          "종합장",
+          "줄넘기줄",
+          "지우개",
+          "캐스터네츠",
+          "탬버린",
+          "트라이앵글"
+        ],
+        "deadlines": []
+      },
+      "actual": {
+        "grades": [
+          "1",
+          "2",
+          "3"
+        ],
+        "supplies": [
+          "공예도구",
+          "단소",
+          "리코더",
+          "멜로디언",
+          "수첩",
+          "실로폰",
+          "실험세트",
+          "알림장",
+          "연필",
+          "일기장",
+          "종합장",
+          "줄넘기줄",
+          "지우개",
+          "캐스터네츠",
+          "탬버린",
+          "트라이앵글"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "deadlines"
+      ],
+      "elapsedMs": 58324
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>합성 공지 사진</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 880px; height: 1030px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 27% 8%, #dce1dc 0%, transparent 53%), repeating-linear-gradient(101deg, #aeb7af 0, #b0b9b1 3px, #b1b8b0 6px, #b3bbb3 8px); font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; color: #232d34; }
+  article { position: relative; width: 743px; min-height: 848px; padding: 71px 46px 60px; background: linear-gradient(143deg, #fffefa, #f7f5ec); box-shadow: 4px 11px 20px #333c3c60, inset 0 0 24px #b2a78b32; transform: rotate(-2.2deg); }
+  article::before { content: ""; position: absolute; width: 176px; height: 51px; left: calc(50% - 88px); top: -21px; transform: rotate(5deg); background: #e7d6a586; border-inline: 2px dashed #e4d5a9a6; }
+  h1 { margin: 25px 0 23px; text-align: center; font-size: 47px; letter-spacing: -.065em; }
+  p { margin: 0 0 23px; font-size: 25px; line-height: 1.35; letter-spacing: -.037em; }
+  .date { text-align: center; margin-bottom: 37px; color: #48525a; font-size: 22px; }
+  .target { padding: 16px 18px; border-block: 2px solid #59717a; background: #ebeee8; font-weight: bold; }
+  .lines { padding: 9px 3px 4px; }
+  .rain { margin-top: 15px; padding: 16px 17px; border: 1px solid #b7bca5; background: #f1eedb; }
+</style>
+<article>
+  <h1>학년별 현장학습 안내</h1>
+  <p class="date">작성일 2026년 12월 2일</p>
+  <p class="target">대상: 2학년, 4학년</p>
+  <div class="lines">
+    <p>2학년 준비물: 물병, 실내화</p>
+    <p>4학년 준비물: 필기구, 색연필</p>
+    <p>공통 회신: 12월 9일까지 참가 여부를 회신해 주세요.</p>
+    <p>2학년 집합: 12월 10일 오전 8시 45분, 운동장</p>
+    <p>4학년 집합: 12월 10일 오전 9시 10분, 운동장</p>
+  </div>
+  <p class="rain">비가 오면 두 학년 모두 체육관에서 모입니다.</p>
+</article>
+</html>

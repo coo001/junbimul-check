@@ -1,0 +1,6 @@
+{
+  "provider": "llama.cpp (local)",
+  "model": "qwen3-vl:4b-instruct",
+  "createdAt": "2026-12-02T05:23:55.000Z",
+  "raw": "{\n  \"title\": \"2학년 독서 모임 안내\",\n  \"grades\": [\"2\"],\n  \"sourceText\": \"붙여넣은 공지 원문\",\n  \"items\": [\n    {\n      \"kind\": \"supply\",\n      \"grades\": [\"2\"],\n      \"label\": \"읽던 책\",\n      \"evidence\": \"준비물: 읽던 책\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"reply\",\n      \"grades\": [\"2\"],\n      \"label\": \"다음 주 금요일까지 참가 여부를 회신해 주세요.\",\n      \"evidence\": \"다음 주 금요일까지 참가 여부를 회신해 주세요.\",\n      \"dateText\": \"다음 주 금요일\",\n      \"timeText\": \"\"\n    },\n    {\n      \"kind\": \"meeting\",\n      \"grades\": [\"2\"],\n      \"label\": \"모임 장소와 시간은 추후 안내합니다.\",\n      \"evidence\": \"모임 장소와 시간은 추후 안내합니다.\",\n      \"dateText\": \"\",\n      \"timeText\": \"\"\n    }\n  ]\n}"
+}
