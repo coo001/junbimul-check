@@ -16,6 +16,7 @@ type Result = Omit<Sample, "input"> & {
   elapsedMs: number;
   actual: Values | null;
   correct: (typeof fields)[number][];
+  supplyWordingOnly?: boolean;
   error?: string;
 };
 
@@ -48,9 +49,13 @@ async function loadSamples(): Promise<Sample[]> {
 }
 
 function summarize(results: Result[]) {
+  const timings = results.filter(({ actual }) => actual !== null).map(({ elapsedMs }) => elapsedMs).sort((a, b) => a - b);
+  const midpoint = Math.floor(timings.length / 2);
   return {
     count: results.length,
-    completed: results.filter(({ actual }) => actual !== null).length,
+    completed: timings.length,
+    medianElapsedMs: timings.length ? Math.round((timings[midpoint] + timings[Math.floor((timings.length - 1) / 2)]) / 2) : null,
+    maxElapsedMs: timings.at(-1) ?? null,
     fields: Object.fromEntries(fields.map((field) => {
       const positive = results.filter(({ expected }) => expected[field].length > 0);
       return [field, {
@@ -73,27 +78,37 @@ async function main() {
     return;
   }
   const model = process.env.GEMINI_MODEL?.trim() || defaultModel;
+  const paceMs = Number(process.env.GEMINI_EVAL_DELAY_MS ?? 6000);
+  if (!Number.isFinite(paceMs) || paceMs < 0) throw new Error("GEMINI_EVAL_DELAY_MS must be a nonnegative number");
   const details: Result[] = [];
   for (const { input, ...sample } of await loadSamples()) {
-    const started = performance.now();
+    let elapsedMs = 0;
     let result: Result;
     try {
-      const paceMs = Number(process.env.GEMINI_EVAL_DELAY_MS ?? 6000);
       let notice;
       for (let attempt = 0; ; attempt++) {
-        await new Promise((resolve) => setTimeout(resolve, paceMs));
-        try { ({ notice } = await analyzeWithGemini(input, key, model)); break; }
-        catch (error) {
-          if (attempt < 4 && error instanceof Error && /429/.test(error.message)) { await new Promise((resolve) => setTimeout(resolve, 20000 * (attempt + 1))); continue; }
+        try {
+          ({ notice } = await analyzeWithGemini(input, key, model, {
+            intervalMs: paceMs, onAttemptElapsed: (ms) => { elapsedMs += ms; },
+          }));
+          break;
+        } catch (error) {
+          if (attempt < 2 && error instanceof GeminiError && error.status === 429 && error.retryAfter <= 60_000) {
+            await new Promise((resolve) => setTimeout(resolve, Math.max(error.retryAfter, 20_000 * (attempt + 1))));
+            continue;
+          }
           throw error;
         }
       }
       const actual = measuredValues(notice);
-      result = { ...sample, actual, correct: matchedFields(actual, sample.expected), elapsedMs: Math.round(performance.now() - started) };
+      const correct = matchedFields(actual, sample.expected);
+      const supplyWordingOnly = sample.suite === "photo" && sample.id === "care" &&
+        actual.supplies.length === 1 && actual.supplies[0] === "깨끗한우유팩3개";
+      result = { ...sample, actual, correct, elapsedMs: Math.round(elapsedMs), ...(supplyWordingOnly ? { supplyWordingOnly } : {}) };
     } catch (error) {
       const message = error instanceof GeminiError ? error.message
         : error instanceof Error && error.name === "TimeoutError" ? "분석 시간 초과" : "응답 추출 또는 형식 검증 실패";
-      result = { ...sample, actual: null, correct: [], error: message, elapsedMs: Math.round(performance.now() - started) };
+      result = { ...sample, actual: null, correct: [], error: message, elapsedMs: Math.round(elapsedMs) };
     }
     details.push(result);
     console.log(`${sample.suite}/${sample.id} · ${result.correct.length}/3${result.error ? " · " + result.error : ""}`);
@@ -108,8 +123,8 @@ async function main() {
     "",
     "공지별 대상 학년·준비물·마감일 집합의 완전 일치로 채점했다. 괄호 설명·구두점·공백은 준비물 비교에서 제외한다. 각 칸은 전체 공지 일치율과 정답에 해당 값이 있는 공지의 일치율을 함께 표시한다. 응답 실패는 전체 필드 불일치로 센다.",
     "",
-    `| 묶음 | 유효 응답 | ${fields.map((field) => fieldNames[field]).join(" | ")} |`,
-    "|---|---:|---:|---:|---:|",
+    `| 묶음 | 유효 응답 | ${fields.map((field) => fieldNames[field]).join(" | ")} | 분석 중앙값 | 분석 최대값 |`,
+    "|---|---:|---:|---:|---:|---:|---:|",
   ];
   const rows: [string, Summary][] = [["전체", overall], ...((Object.keys(suites) as Suite[]).map((suite) => [suites[suite], bySuite[suite]] as [string, Summary]))];
   for (const [label, summary] of rows) {
@@ -117,7 +132,12 @@ async function main() {
       const { exact, count, positiveExact, positiveCount } = summary.fields[field];
       return `${exact}/${count} · ${positiveCount ? `${positiveExact}/${positiveCount}` : "—"}`;
     });
-    lines.push(`| ${label} | ${summary.completed}/${summary.count} | ${cells.join(" | ")} |`);
+    const timing = [summary.medianElapsedMs, summary.maxElapsedMs].map((ms) => ms === null ? "—" : `${ms} ms`);
+    lines.push(`| ${label} | ${summary.completed}/${summary.count} | ${cells.join(" | ")} | ${timing.join(" | ")} |`);
+  }
+  lines.push("", "분석 시간은 요청 시작부터 응답 검증까지 걸린 시간의 합이다. 요청 간격과 재시도 대기는 제외했다. 중앙값과 최대값은 유효 응답 기준이다.");
+  if (details.some(({ supplyWordingOnly }) => supplyWordingOnly)) {
+    lines.push("", "돌봄 사진의 ‘깨끗한 우유팩 3개’는 수량과 물품이 일치하는 표기 차이 1건이다. 표에는 원래 완전 일치 점수를 실었다.");
   }
   lines.push("", `공지별 정답·분석 결과·소요 시간은 [gemini-results.json](<${fixturePath("public-notices/gemini-results.json")}>)에 있다.`, "");
   await writeFile(fixturePath("public-notices/gemini-results.json"), JSON.stringify({ model, runAt, overall, bySuite, details }, null, 2) + "\n");

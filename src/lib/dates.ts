@@ -14,20 +14,34 @@ export function validDate(value: string) {
   return Boolean(parts && isoDate(Number(parts[1]), Number(parts[2]), Number(parts[3])) === value);
 }
 
+export function koreaToday(now = new Date()) {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", dateStyle: "short" }).format(now);
+}
+
 export function referenceDate(source: string) {
-  const candidates = new Set<string>();
-  for (const line of source.split(/\r?\n/)) {
+  const labeled = new Set<string>();
+  const standalone = new Set<string>();
+  const signed = new Set<string>();
+  const lines = source.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  for (const [index, line] of lines.entries()) {
     const match = line.match(/^\s*[*•-]?\s*(?:작성일|발행일|공지일|게시일|안내일|기준일)\s*[:：]?\s*(.*)$/);
-    if (!match) continue;
-    const base = match[1].match(fullDate);
+    const value = match?.[1] ?? line;
+    const base = value.match(fullDate);
     const date = base && isoDate(Number(base[1]), Number(base[2]), Number(base[3]));
-    if (date) candidates.add(date);
+    if (!base || !date) continue;
+    if (match) {
+      labeled.add(date);
+    } else if (/^\s*(?:\([일월화수목금토](?:요일)?\)|[일월화수목금토]요일)?\s*$/.test(value.slice(base[0].length))) {
+      standalone.add(date);
+      if (/학교장|교장|원장|센터장/.test(lines[index + 1] ?? "")) signed.add(date);
+    }
   }
+  const candidates = labeled.size ? labeled : signed.size ? signed : standalone;
   return candidates.size === 1 ? [...candidates][0] : null;
 }
 
 export function resolveDate(value: string, reference: string | null, evidence = value): string | null {
-  const text = value.trim();
+  const text = value.trim().replace(/\s*\([일월화수목금토](?:요일)?\)$/, "");
   if (/(?:또는|혹은|중\s*하나|[~～])/.test(text)) return null;
   const full = text.match(fullDate);
   if (full) return isoDate(Number(full[1]), Number(full[2]), Number(full[3]));
@@ -71,6 +85,10 @@ const otherPeriod = /(?:교육|운영|행사|활동|체험|수업|개인정보.{
 const endOfRange = new RegExp(String.raw`(?<![\d./:-])(?<start>${dateToken})${weekdayToken}\s*(?:[,，]?\s*(?<startTime>${clockToken}))?\s*(?:부터\s*)?(?:[~～∼〜–—-]\s*|(?<=부터)\s*)(?<tail>[^\n]*)`, "u");
 const alternativeDate = new RegExp(String.raw`(?:${dateToken})${weekdayToken}\s*(?:또는|혹은|이나|/|·)\s*(?:(?:이번|다음)\s*주\s*)?(?:${dateToken}|[일월화수목금토]요일)`, "u");
 const wrappedRange = /(?:([~～∼〜–—-]|부터)[ \t]*\n[ \t]*|[ \t]*\n[ \t]*([~～∼〜–—-]))/g;
+
+export function hasAlternativeDate(evidence: string) {
+  return alternativeDate.test(evidence);
+}
 
 // null means the cited text does not contain an application window.
 export function replyDeadline(scope: string, reference: string | null, quotedDate: string) {

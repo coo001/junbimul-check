@@ -17,8 +17,9 @@ function blankDraft(id: number): Draft {
   return { id, category: "학교", recipient: "all", text: "" };
 }
 
-async function analyze(draft: Draft): Promise<Attempt> {
+async function analyze(draft: Draft, day: string): Promise<Attempt> {
   const body = new FormData();
+  body.set("referenceDate", day);
   if (draft.photo) body.set("image", draft.photo);
   else body.set("text", draft.text ?? "");
   try {
@@ -32,6 +33,16 @@ async function analyze(draft: Draft): Promise<Attempt> {
       ? reason.message : "연결을 확인한 뒤 다시 시도해 주세요.";
     return { draft, error: message };
   }
+}
+
+function analyzeBatch(attempts: (Attempt | { draft: Draft })[], day: string) {
+  let pending = 0;
+  return Promise.all(attempts.map(async (attempt) => {
+    if ("source" in attempt) return attempt;
+    const delay = pending++ * 6000;
+    if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+    return analyze(attempt.draft, day);
+  }));
 }
 
 export default function Workspace({ live, today }: { live: boolean; today: string }) {
@@ -105,7 +116,7 @@ export default function Workspace({ live, today }: { live: boolean; today: strin
     setBusy(true);
     setError("");
     try {
-      const attempts = await Promise.all(active.map(analyze));
+      const attempts = await analyzeBatch(active.map((draft) => ({ draft })), day);
       showResult({ attempts, children, day, mode: "live" });
     } finally {
       running.current = false;
@@ -118,7 +129,7 @@ export default function Workspace({ live, today }: { live: boolean; today: strin
     running.current = true;
     setBusy(true);
     try {
-      const attempts = await Promise.all(result.attempts.map((attempt) => "error" in attempt ? analyze(attempt.draft) : attempt));
+      const attempts = await analyzeBatch(result.attempts, result.day);
       showResult({ ...result, attempts });
     } finally {
       running.current = false;

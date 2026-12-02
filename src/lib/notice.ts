@@ -1,5 +1,6 @@
-import { referenceDate, replyDeadline, resolveDate, resolveTime } from "./dates";
+import { hasAlternativeDate, referenceDate, replyDeadline, resolveDate, resolveTime, validDate } from "./dates";
 import { type Grade, type Item, type Notice, type Span, noticeSchema, rawNoticeSchema } from "./schema";
+import { listedSupplies } from "./supplies";
 
 // Keep indices in the unmodified text so highlights work after OCR line wrapping.
 function findSpan(source: string, quote: string): Span | null {
@@ -20,18 +21,36 @@ function groundedValue(evidence: string, value: string): Span | null {
   return span;
 }
 
-export function normalizeNotice(output: unknown, pastedText?: string): Notice {
+export function normalizeNotice(output: unknown, pastedText?: string, cardDate?: string): Notice {
   const parsed = rawNoticeSchema.parse(output);
   const sourceText = pastedText ?? parsed.sourceText.trim();
-  const reference = referenceDate(sourceText);
-  const items = parsed.items.map((item): Item => {
+  const published = referenceDate(sourceText);
+  const reference = published ?? (cardDate && validDate(cardDate) ? cardDate : null);
+  const { items: recovered, familyGrades } = listedSupplies(sourceText);
+  const rawItems = [...parsed.items];
+  for (const item of recovered) {
+    const span = findSpan(sourceText, item.evidence);
+    const existing = rawItems.findIndex((candidate) => {
+      if (candidate.kind !== "supply" || candidate.label.replace(/\s+착용$/, "") !== item.label) return false;
+      const quote = findSpan(sourceText, candidate.evidence);
+      return span && quote && span.start < quote.end && quote.start < span.end &&
+        (item.grades.includes("all") || candidate.grades.includes("all") || candidate.grades.includes(item.grades[0]));
+    });
+    if (existing < 0 && rawItems.length < 75) rawItems.push(item);
+    else if (existing >= 0 && item.dateText && !rawItems[existing].dateText) rawItems[existing] = item;
+  }
+  const allGrades = /(?:^|\n)(?:\s*(?:\d+[.)]\s*)?대상\s*[:：]?\s*)?(?:전\s*학년|전교생)(?:\s|[,.]|$)/.test(sourceText);
+  const inferredGrades: Notice["grades"] = allGrades ? ["all"]
+    : familyGrades.length && (!parsed.grades.length || parsed.grades.length === 6) ? familyGrades
+    : parsed.grades.length === 6 && !/학년|전교생/.test(sourceText) ? [] : parsed.grades;
+  const items = rawItems.map((item): Item => {
     const bareQuote = item.evidence.replace(/[.!?。！？]+$/, "");
     const span = findSpan(sourceText, item.evidence) ?? (bareQuote !== item.evidence && bareQuote.length >= 5
       ? findSpan(sourceText, bareQuote) : null);
     const evidence = span ? sourceText.slice(span.start, span.end) : item.evidence;
-    const base = { ...item, evidence, span };
+    const base = { ...item, evidence, span, grades: allGrades && !item.grades.length ? ["all" as const] : item.grades };
     const dateQuote = span && groundedValue(evidence, item.dateText);
-    const date = dateQuote ? resolveDate(item.dateText, reference, evidence) : null;
+    const date = dateQuote && !hasAlternativeDate(evidence) ? resolveDate(item.dateText, reference, evidence) : null;
     if (item.kind !== "reply" && item.kind !== "meeting") return item.dateText ? { ...base, dueDate: date } : base;
 
     if (item.kind === "reply" && span) {
@@ -70,7 +89,7 @@ export function normalizeNotice(output: unknown, pastedText?: string): Notice {
     const ready = date && (time || (item.kind === "reply" && !item.timeText && !mentionsTime));
     return { ...base, schedule: { date, time, status: ready ? "ready" : "review" } };
   });
-  return noticeSchema.parse({ ...parsed, sourceText, referenceDate: reference, items });
+  return noticeSchema.parse({ ...parsed, sourceText, grades: inferredGrades, referenceDate: published, items });
 }
 
 export function isForGrade(item: Item, targets: Notice["grades"], grade: Grade): boolean {

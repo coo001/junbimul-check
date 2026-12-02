@@ -1,14 +1,11 @@
 import { validDate } from "./dates";
 import type { Grade, Item, Notice } from "./schema";
 import { isForGrade } from "./notice";
+export { koreaToday } from "./dates";
 
 export const childNames = ["첫째", "둘째"] as const;
 export type Child = { grade: Grade };
 export type Recipient = "all" | "0" | "1";
-
-export function koreaToday(now = new Date()) {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", dateStyle: "short" }).format(now);
-}
 
 export function addDays(date: string, days: number) {
   const value = new Date(date + "T00:00:00Z");

@@ -1,5 +1,6 @@
 import { replayFixture } from "../../../lib/fixtures";
 import { analyzeWithGemini, GeminiError, imageMimeType, maxImageBytes, maxTextLength, type Input } from "../../../lib/gemini";
+import { koreaToday, validDate } from "../../../lib/dates";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -19,6 +20,11 @@ export async function POST(request: Request) {
 
   const text = data.get("text");
   const photo = data.get("image");
+  const date = data.get("referenceDate");
+  if (date !== null && (typeof date !== "string" || !validDate(date))) {
+    return problem("카드 기준일을 확인해 주세요.", 400);
+  }
+  const cardDate = date ?? koreaToday();
   let input: Input;
   if (photo instanceof File && photo.size) {
     if (typeof text === "string" && text.trim()) return problem("텍스트와 사진 중 하나를 선택해 주세요.", 400);
@@ -38,15 +44,18 @@ export async function POST(request: Request) {
   const key = process.env.GEMINI_API_KEY?.trim();
   try {
     if (key) {
-      const { notice, model } = await analyzeWithGemini(input, key, process.env.GEMINI_MODEL?.trim() || undefined);
+      const { notice, model } = await analyzeWithGemini(input, key, process.env.GEMINI_MODEL?.trim() || undefined, { cardDate });
       return Response.json({ notice, mode: "live", model });
     }
-    const record = await replayFixture(input);
+    const record = await replayFixture(input, cardDate);
     if (record) return Response.json({ ...record, mode: "replay" });
     return Response.json({ mode: "example", message: "실시간 분석 연결이 준비되면 내 공지를 읽을 수 있어요." });
   } catch (error) {
     if (error instanceof GeminiError && error.status === 429) {
       return problem("분석 요청이 몰리고 있어요. 잠시 후 다시 시도해 주세요.", 429);
+    }
+    if (error instanceof GeminiError && error.status === 503) {
+      return problem("분석 연결이 잠시 불안정해요. 잠시 후 다시 시도해 주세요.", 503);
     }
     if (error instanceof GeminiError && [400, 401, 403, 404].includes(error.status)) {
       return problem("Gemini 연결 설정을 확인해 주세요.", 502);

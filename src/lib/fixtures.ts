@@ -12,7 +12,7 @@ export function fixtureInput(example: (typeof examples)[number]): Promise<Input>
     : Promise.resolve({ text: example.text });
 }
 
-export async function replayFixture(input: Input) {
+export async function replayFixture(input: Input, cardDate?: string) {
   const id = "text" in input
     ? examples.find((example) => example.input === "text" && example.text === input.text)?.id
     : (await fixtureImage()).equals(input.image) ? "01" : undefined;
@@ -27,7 +27,7 @@ export async function replayFixture(input: Input) {
     return null;
   }
   return {
-    notice: normalizeNotice(JSON.parse(recording.raw), "text" in input ? input.text : undefined),
+    notice: normalizeNotice(JSON.parse(recording.raw), "text" in input ? input.text : undefined, cardDate),
     model: recording.model || defaultModel,
   };
 }

@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import examples from "../fixtures/manifest.json";
+import publicNotices from "../fixtures/public-notices/manifest.json";
+import { buildBag } from "../src/lib/bag";
 import { referenceDate, resolveDate, resolveTime } from "../src/lib/dates";
 import { fixtureInput, replayFixture } from "../src/lib/fixtures";
 import { analyzeWithGemini } from "../src/lib/gemini";
@@ -153,8 +155,8 @@ test("sends text and inline photo data through the same validated Gemini client"
     candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(raw) }] } }],
   }));
   const picture = await fixtureInput(examples[0]);
-  const textResult = await analyzeWithGemini({ text: notice.sourceText }, "local-test-key", "example-model");
-  const imageResult = await analyzeWithGemini(picture, "local-test-key", "example-model");
+  const textResult = await analyzeWithGemini({ text: notice.sourceText }, "local-test-key", "example-model", { intervalMs: 0 });
+  const imageResult = await analyzeWithGemini(picture, "local-test-key", "example-model", { intervalMs: 0 });
   assert.equal(textResult.notice.items.length, 3);
   assert.equal(imageResult.notice.sourceText, notice.sourceText);
   const calls = fetchMock.mock.calls as unknown as { arguments: [string, RequestInit] }[];
@@ -165,6 +167,107 @@ test("sends text and inline photo data through the same validated Gemini client"
   assert.equal(body.generationConfig.responseMimeType, "application/json");
   assert.ok(body.generationConfig.responseJsonSchema.properties.items);
   assert.equal(JSON.parse(String(calls[0].arguments[1].body)).contents[0].parts[0].text.endsWith(notice.sourceText), true);
+});
+
+test("grounds yearless dates from the API card date or a signed notice date and places the actions", async (context) => {
+  const { POST } = await import("../src/app/api/analyze/route");
+  const { mock } = context;
+  const supplies = "12월 4일(금) 과학실험 준비물은 앞치마와 물티슈 1개입니다.";
+  const reply = "12월 3일(목)까지 동의서를 제출해 주세요.";
+  const sourceText = `3학년 과학실험 안내. ${supplies} ${reply}`;
+  const raw = { title: "과학실험 안내", sourceText: "", grades: ["3"], items: [
+    ...["앞치마", "물티슈 1개"].map((label) => ({ kind: "supply", label, grades: ["3"], evidence: supplies, dateText: "12월 4일(금)", timeText: "" })),
+    { kind: "reply", label: "동의서 제출", grades: ["3"], evidence: reply, dateText: "12월 3일(목)", timeText: "" },
+  ] };
+  const fetchMock = mock.method(globalThis, "fetch", async () => Response.json({
+    candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(raw) }] } }],
+  }));
+  const before = process.env.GEMINI_API_KEY;
+  process.env.GEMINI_API_KEY = "local-test-key";
+  try {
+    const form = new FormData();
+    form.set("text", sourceText);
+    form.set("referenceDate", "2026-12-02");
+    const response = await POST(new Request("http://localhost/api/analyze", { method: "POST", body: form }));
+    assert.equal(response.status, 200);
+    const { notice } = await response.json();
+    const card = (normalized: Notice, day: string) => buildBag(
+      [{ id: 1, category: "학교", recipient: "all", notice: normalized }], [{ grade: "3" }], day,
+    ).map(({ item, group, date }) => [item.label, group, date]);
+    const expectedCard = [
+      ["동의서 제출", "urgent", "2026-12-03"],
+      ["앞치마", "later", "2026-12-04"],
+      ["물티슈 1개", "later", "2026-12-04"],
+    ];
+    assert.deepEqual(card(notice, "2026-12-02"), expectedCard);
+    assert.deepEqual(card(notice, "2026-12-03").map((row) => row[1]), ["urgent", "bag", "bag"]);
+    const signed = normalizeNotice(raw, `3학년 과학실험 안내\n${supplies}\n${reply}\n2026. 12. 2.\n○○초등학교장`, "2027-12-02");
+    assert.equal(signed.referenceDate, "2026-12-02");
+    assert.deepEqual(card(signed, "2026-12-02"), expectedCard);
+
+    form.set("referenceDate", "2026-02-30");
+    assert.equal((await POST(new Request("http://localhost/api/analyze", { method: "POST", body: form }))).status, 400);
+    assert.equal(fetchMock.mock.callCount(), 1);
+  } finally {
+    if (before === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = before;
+  }
+});
+
+test("anchors relative weekday and yearless quotes without guessing a rollover or alternative", () => {
+  const evidence = ["다음 주 화요일에 물병을 가져오세요.", "12월 9일(수) 실내화를 가져오세요.", "1월 9일 색종이를 가져오세요.", "12월 9일 또는 10일에 우산을 가져오세요."];
+  const sourceText = evidence.join("\n");
+  const dates = ["다음 주 화요일", "12월 9일(수)", "1월 9일", "12월 9일"];
+  const notice = normalizeNotice({ title: "안내", sourceText, grades: ["2"], items: evidence.map((quote, i) => ({
+    kind: "supply", grades: ["2"], label: ["물병", "실내화", "색종이", "우산"][i], evidence: quote, dateText: dates[i], timeText: "",
+  })) }, undefined, "2026-12-02");
+  assert.deepEqual(notice.items.map(({ dueDate }) => dueDate), ["2026-12-08", "2026-12-09", null, null]);
+  assert.equal(referenceDate("2026년 12월 2일(수)"), "2026-12-02");
+});
+
+test("recovers all 14 home purchases from public notice 20 with grounded grade-specific items", () => {
+  const sample = publicNotices.find(({ id }) => id === "20")!;
+  const notice = normalizeNotice({ title: sample.title, sourceText: "", grades: ["1", "2", "3", "4", "5", "6"], items: [] }, sample.text);
+  assert.deepEqual(notice.grades, sample.expected.grades);
+  assert.deepEqual(notice.items.map(({ label }) => label), sample.expected.supplies);
+  assert.ok(notice.items.every(({ evidence, label, span, dueDate }) => span && evidence.includes(label) && !dueDate));
+  assert.deepEqual(filterByGrade(notice, "4").map(({ label }) => label), sample.expected.supplies.slice(7));
+  assert.equal(filterByGrade(notice, "5").length, 0);
+});
+
+test("recovers numbered and wrapped supply lists and reconnects photo table rows to the dates", () => {
+  const sourceText = "대상: 전교생\n준비물:\n1. 물병\n② 손수건, 모자\n• 색종이 및 풀\n수건\n학교에서 제공하는 준비물\n연필";
+  const list = normalizeNotice({ title: "준비물", sourceText, grades: [], items: [] });
+  assert.deepEqual(list.items.map(({ label }) => label), ["물병", "손수건", "모자", "색종이", "풀", "수건"]);
+  assert.deepEqual(list.grades, ["all"]);
+  const photo = normalizeNotice({
+    title: "학년별 겨울 현장학습 안내", grades: ["2", "4"],
+    sourceText: "공지일: 2026년 12월 10일\n학년 | 지참일 | 준비물과 착용 안내\n2학년 | 12월 11일 | 실내화\n4학년\n12월 11일\n운동화 착용",
+    items: [{ kind: "supply", grades: ["2"], label: "실내화", dateText: "12월 11일", timeText: "", evidence: "2학년 | 12월 11일 | 실내화" }],
+  });
+  assert.deepEqual(photo.items.map(({ label, grades, dueDate }) => [label, grades, dueDate]), [
+    ["실내화", ["2"], "2026-12-11"], ["운동화", ["4"], "2026-12-11"],
+  ]);
+  assert.equal(photo.items[1].evidence, "4학년\n12월 11일\n운동화 착용");
+});
+
+test("retries Gemini 503 and 429 once and reports active attempt time separately", async (context) => {
+  const statuses = [503, 200, 429, 200];
+  const starts: number[] = [];
+  const timings: number[] = [];
+  context.mock.method(globalThis, "fetch", async () => {
+    starts.push(performance.now());
+    const status = statuses.shift()!;
+    if (status !== 200) return new Response(null, { status, headers: { "Retry-After": "1" } });
+    return Response.json({ candidates: [{ finishReason: "STOP", content: { parts: [
+      { text: JSON.stringify({ title: "안내", sourceText: "", grades: [], items: [] }) },
+    ] } }] });
+  });
+  const options = { intervalMs: 0, onAttemptElapsed: (ms: number) => timings.push(ms) };
+  for (let i = 0; i < 2; i++) await analyzeWithGemini({ text: "안내" }, "local-test-key", "example-model", options);
+  assert.equal(starts.length, 4);
+  assert.equal(timings.length, 4);
+  for (const i of [0, 2]) assert.ok(starts[i + 1] - starts[i] - timings[i] >= 1450);
 });
 
 test("matches a multiline fixture after multipart line break conversion", async (context) => {
