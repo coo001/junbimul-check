@@ -1,26 +1,28 @@
 {
   "model": "gemini-3.5-flash-lite",
-  "runAt": "2026-12-02T11:08:17.701Z",
+  "runAt": "2026-12-02T23:06:58.176Z",
   "overall": {
     "count": 39,
-    "completed": 35,
+    "completed": 38,
+    "medianElapsedMs": 1161,
+    "maxElapsedMs": 2732,
     "fields": {
       "grades": {
-        "exact": 28,
+        "exact": 35,
         "count": 39,
-        "positiveExact": 28,
+        "positiveExact": 34,
         "positiveCount": 37
       },
       "supplies": {
-        "exact": 31,
+        "exact": 33,
         "count": 39,
-        "positiveExact": 13,
+        "positiveExact": 15,
         "positiveCount": 19
       },
       "deadlines": {
-        "exact": 33,
+        "exact": 36,
         "count": 39,
-        "positiveExact": 17,
+        "positiveExact": 19,
         "positiveCount": 21
       }
     }
@@ -28,24 +30,26 @@
   "bySuite": {
     "public": {
       "count": 26,
-      "completed": 23,
+      "completed": 25,
+      "medianElapsedMs": 1117,
+      "maxElapsedMs": 2732,
       "fields": {
         "grades": {
-          "exact": 17,
+          "exact": 22,
           "count": 26,
-          "positiveExact": 17,
+          "positiveExact": 22,
           "positiveCount": 25
         },
         "supplies": {
-          "exact": 22,
+          "exact": 23,
           "count": 26,
-          "positiveExact": 5,
+          "positiveExact": 7,
           "positiveCount": 8
         },
         "deadlines": {
-          "exact": 21,
+          "exact": 24,
           "count": 26,
-          "positiveExact": 13,
+          "positiveExact": 14,
           "positiveCount": 16
         }
       }
@@ -53,9 +57,11 @@
     "photo": {
       "count": 3,
       "completed": 3,
+      "medianElapsedMs": 2544,
+      "maxElapsedMs": 2549,
       "fields": {
         "grades": {
-          "exact": 2,
+          "exact": 3,
           "count": 3,
           "positiveExact": 2,
           "positiveCount": 2
@@ -76,16 +82,18 @@
     },
     "synthetic": {
       "count": 10,
-      "completed": 9,
+      "completed": 10,
+      "medianElapsedMs": 1150,
+      "maxElapsedMs": 2717,
       "fields": {
         "grades": {
-          "exact": 9,
+          "exact": 10,
           "count": 10,
-          "positiveExact": 9,
+          "positiveExact": 10,
           "positiveCount": 10
         },
         "supplies": {
-          "exact": 8,
+          "exact": 9,
           "count": 10,
           "positiveExact": 8,
           "positiveCount": 9
@@ -93,7 +101,7 @@
         "deadlines": {
           "exact": 9,
           "count": 10,
-          "positiveExact": 3,
+          "positiveExact": 4,
           "positiveCount": 4
         }
       }
@@ -132,7 +140,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7858
+      "elapsedMs": 1200
     },
     {
       "id": "02",
@@ -149,18 +157,19 @@
       "actual": {
         "grades": [
           "1",
-          "2"
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
         ],
         "supplies": [],
-        "deadlines": [
-          "2026-08-28"
-        ]
+        "deadlines": []
       },
       "correct": [
-        "supplies",
-        "deadlines"
+        "supplies"
       ],
-      "elapsedMs": 7426
+      "elapsedMs": 940
     },
     {
       "id": "03",
@@ -192,7 +201,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7317
+      "elapsedMs": 802
     },
     {
       "id": "04",
@@ -220,7 +229,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7235
+      "elapsedMs": 890
     },
     {
       "id": "05",
@@ -256,7 +265,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7095
+      "elapsedMs": 708
     },
     {
       "id": "06",
@@ -296,7 +305,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7444
+      "elapsedMs": 1183
     },
     {
       "id": "07",
@@ -327,13 +336,16 @@
           "6"
         ],
         "supplies": [],
-        "deadlines": []
+        "deadlines": [
+          "2026-09-23"
+        ]
       },
       "correct": [
         "grades",
-        "supplies"
+        "supplies",
+        "deadlines"
       ],
-      "elapsedMs": 7334
+      "elapsedMs": 1094
     },
     {
       "id": "08",
@@ -365,7 +377,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7269
+      "elapsedMs": 1117
     },
     {
       "id": "09",
@@ -388,16 +400,14 @@
           "6"
         ],
         "supplies": [],
-        "deadlines": [
-          "2026-10-17",
-          "2026-10-31"
-        ]
+        "deadlines": []
       },
       "correct": [
         "grades",
-        "supplies"
+        "supplies",
+        "deadlines"
       ],
-      "elapsedMs": 7493
+      "elapsedMs": 937
     },
     {
       "id": "10",
@@ -419,17 +429,25 @@
         ]
       },
       "actual": {
-        "grades": [],
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
         "supplies": [],
         "deadlines": [
           "2026-10-17"
         ]
       },
       "correct": [
+        "grades",
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7190
+      "elapsedMs": 938
     },
     {
       "id": "11",
@@ -449,15 +467,23 @@
         "deadlines": []
       },
       "actual": {
-        "grades": [],
+        "grades": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
         "supplies": [],
         "deadlines": []
       },
       "correct": [
+        "grades",
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7435
+      "elapsedMs": 974
     },
     {
       "id": "12",
@@ -483,7 +509,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 6898
+      "elapsedMs": 1008
     },
     {
       "id": "13",
@@ -503,17 +529,18 @@
         "grades": [
           "5"
         ],
-        "supplies": [],
+        "supplies": [
+          "희망원서"
+        ],
         "deadlines": [
           "2026-11-04"
         ]
       },
       "correct": [
         "grades",
-        "supplies",
         "deadlines"
       ],
-      "elapsedMs": 8035
+      "elapsedMs": 1385
     },
     {
       "id": "14",
@@ -547,7 +574,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7352
+      "elapsedMs": 1058
     },
     {
       "id": "15",
@@ -567,7 +594,7 @@
       "actual": null,
       "correct": [],
       "error": "응답 추출 또는 형식 검증 실패",
-      "elapsedMs": 7542
+      "elapsedMs": 1339
     },
     {
       "id": "16",
@@ -601,7 +628,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7668
+      "elapsedMs": 1048
     },
     {
       "id": "17",
@@ -631,7 +658,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7424
+      "elapsedMs": 1399
     },
     {
       "id": "18",
@@ -667,7 +694,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7152
+      "elapsedMs": 898
     },
     {
       "id": "19",
@@ -711,7 +738,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 8627
+      "elapsedMs": 1707
     },
     {
       "id": "20",
@@ -748,17 +775,32 @@
           "1",
           "2",
           "3",
-          "4",
-          "5",
-          "6"
+          "4"
         ],
-        "supplies": [],
+        "supplies": [
+          "단소",
+          "리코더",
+          "멜로디언",
+          "수첩",
+          "실로폰",
+          "알림장",
+          "연필",
+          "일기장",
+          "종합장",
+          "줄넘기줄",
+          "지우개",
+          "캐스터네츠",
+          "탬버린",
+          "트라이앵글"
+        ],
         "deadlines": []
       },
       "correct": [
+        "grades",
+        "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7208
+      "elapsedMs": 2732
     },
     {
       "id": "21",
@@ -806,7 +848,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 8332
+      "elapsedMs": 1695
     },
     {
       "id": "22",
@@ -830,10 +872,29 @@
           "2026-09-30"
         ]
       },
-      "actual": null,
-      "correct": [],
-      "error": "Gemini API HTTP 503",
-      "elapsedMs": 7114
+      "actual": {
+        "grades": [
+          "2"
+        ],
+        "supplies": [
+          "간식",
+          "긴바지",
+          "도시락",
+          "돗자리",
+          "모자",
+          "물",
+          "비닐봉지"
+        ],
+        "deadlines": [
+          "2026-09-30"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 2108
     },
     {
       "id": "23",
@@ -879,7 +940,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 8699
+      "elapsedMs": 1505
     },
     {
       "id": "24",
@@ -916,6 +977,7 @@
           "양말",
           "여벌옷",
           "운동화",
+          "참가여부신청서및개인정보수집이용동의서종이",
           "필기도구"
         ],
         "deadlines": [
@@ -924,10 +986,9 @@
       },
       "correct": [
         "grades",
-        "supplies",
         "deadlines"
       ],
-      "elapsedMs": 8841
+      "elapsedMs": 2618
     },
     {
       "id": "25",
@@ -946,10 +1007,24 @@
         ],
         "deadlines": []
       },
-      "actual": null,
-      "correct": [],
-      "error": "Gemini API HTTP 503",
-      "elapsedMs": 7543
+      "actual": {
+        "grades": [
+          "5"
+        ],
+        "supplies": [
+          "개인물병",
+          "실내화",
+          "파일철",
+          "필기도구"
+        ],
+        "deadlines": []
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 1453
     },
     {
       "id": "26",
@@ -987,7 +1062,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 8015
+      "elapsedMs": 1617
     },
     {
       "id": "school",
@@ -1010,7 +1085,8 @@
           "4"
         ],
         "supplies": [
-          "실내화"
+          "실내화",
+          "운동화착용"
         ],
         "deadlines": []
       },
@@ -1018,7 +1094,7 @@
         "grades",
         "deadlines"
       ],
-      "elapsedMs": 9433
+      "elapsedMs": 2549
     },
     {
       "id": "care",
@@ -1046,7 +1122,8 @@
         "grades",
         "deadlines"
       ],
-      "elapsedMs": 8370
+      "elapsedMs": 2507,
+      "supplyWordingOnly": true
     },
     {
       "id": "academy",
@@ -1060,24 +1137,18 @@
         ]
       },
       "actual": {
-        "grades": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6"
-        ],
+        "grades": [],
         "supplies": [],
         "deadlines": [
           "2026-12-11"
         ]
       },
       "correct": [
+        "grades",
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 9414
+      "elapsedMs": 2544
     },
     {
       "id": "01",
@@ -1118,7 +1189,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 9599
+      "elapsedMs": 2717
     },
     {
       "id": "02",
@@ -1149,7 +1220,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7196
+      "elapsedMs": 1144
     },
     {
       "id": "03",
@@ -1171,14 +1242,15 @@
         "supplies": [
           "읽던책"
         ],
-        "deadlines": []
+        "deadlines": [
+          "2026-12-11"
+        ]
       },
       "correct": [
         "grades",
-        "supplies",
-        "deadlines"
+        "supplies"
       ],
-      "elapsedMs": 7375
+      "elapsedMs": 1202
     },
     {
       "id": "04",
@@ -1211,7 +1283,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7640
+      "elapsedMs": 1166
     },
     {
       "id": "05",
@@ -1240,7 +1312,7 @@
         "grades",
         "deadlines"
       ],
-      "elapsedMs": 10431
+      "elapsedMs": 1155
     },
     {
       "id": "06",
@@ -1275,7 +1347,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 8197
+      "elapsedMs": 1059
     },
     {
       "id": "07",
@@ -1316,7 +1388,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7350
+      "elapsedMs": 891
     },
     {
       "id": "08",
@@ -1333,10 +1405,23 @@
           "2026-12-09"
         ]
       },
-      "actual": null,
-      "correct": [],
-      "error": "Gemini API HTTP 503",
-      "elapsedMs": 6928
+      "actual": {
+        "grades": [
+          "2",
+          "6"
+        ],
+        "supplies": [],
+        "deadlines": [
+          "2026-12-08",
+          "2026-12-09"
+        ]
+      },
+      "correct": [
+        "grades",
+        "supplies",
+        "deadlines"
+      ],
+      "elapsedMs": 1010
     },
     {
       "id": "09",
@@ -1365,7 +1450,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7833
+      "elapsedMs": 938
     },
     {
       "id": "10",
@@ -1398,7 +1483,7 @@
         "supplies",
         "deadlines"
       ],
-      "elapsedMs": 7720
+      "elapsedMs": 1297
     }
   ]
 }
