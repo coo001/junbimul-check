@@ -24,8 +24,10 @@ function groundedValue(evidence: string, value: string): Span | null {
 export function normalizeNotice(output: unknown, pastedText?: string, cardDate?: string): Notice {
   const parsed = rawNoticeSchema.parse(output);
   const sourceText = pastedText ?? parsed.sourceText.trim();
-  const published = referenceDate(sourceText);
-  const reference = published ?? (cardDate && validDate(cardDate) ? cardDate : null);
+  const noticeDate = referenceDate(sourceText);
+  // A date on its own may be an event date. Relative dates need a publication cue.
+  const published = noticeDate && referenceDate(sourceText, false);
+  const reference = noticeDate ?? (cardDate && validDate(cardDate) ? cardDate : null);
   const { items: recovered, familyGrades } = listedSupplies(sourceText);
   const rawItems = [...parsed.items];
   for (const item of recovered) {
@@ -50,7 +52,7 @@ export function normalizeNotice(output: unknown, pastedText?: string, cardDate?:
     const evidence = span ? sourceText.slice(span.start, span.end) : item.evidence;
     const base = { ...item, evidence, span, grades: allGrades && !item.grades.length ? ["all" as const] : item.grades };
     const dateQuote = span && groundedValue(evidence, item.dateText);
-    const date = dateQuote && !hasAlternativeDate(evidence) ? resolveDate(item.dateText, reference, evidence) : null;
+    const date = dateQuote && !hasAlternativeDate(evidence) ? resolveDate(item.dateText, reference, evidence, published) : null;
     if (item.kind !== "reply" && item.kind !== "meeting") return item.dateText ? { ...base, dueDate: date } : base;
 
     if (item.kind === "reply" && span) {
@@ -66,7 +68,7 @@ export function normalizeNotice(output: unknown, pastedText?: string, cardDate?:
       }
       if (end === -1) end = sourceText.length;
       const scope = sourceText.slice(start, end);
-      const deadline = replyDeadline(scope, reference, item.dateText);
+      const deadline = replyDeadline(scope, reference, item.dateText, published);
       if (deadline) {
         const { date, time, dateText, timeText } = deadline;
         const hasEndpoint = dateText && groundedValue(evidence, dateText) && (!timeText || groundedValue(evidence, timeText));
@@ -89,7 +91,7 @@ export function normalizeNotice(output: unknown, pastedText?: string, cardDate?:
     const ready = date && (time || (item.kind === "reply" && !item.timeText && !mentionsTime));
     return { ...base, schedule: { date, time, status: ready ? "ready" : "review" } };
   });
-  return noticeSchema.parse({ ...parsed, sourceText, grades: inferredGrades, referenceDate: published, items });
+  return noticeSchema.parse({ ...parsed, sourceText, grades: inferredGrades, referenceDate: noticeDate, items });
 }
 
 export function isForGrade(item: Item, targets: Notice["grades"], grade: Grade): boolean {

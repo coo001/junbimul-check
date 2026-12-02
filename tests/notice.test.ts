@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import examples from "../fixtures/manifest.json";
 import publicNotices from "../fixtures/public-notices/manifest.json";
+import { photoSupplyWordingOnly } from "../scripts/notice-score";
 import { buildBag } from "../src/lib/bag";
 import { referenceDate, resolveDate, resolveTime } from "../src/lib/dates";
 import { fixtureInput, replayFixture } from "../src/lib/fixtures";
@@ -214,15 +215,55 @@ test("grounds yearless dates from the API card date or a signed notice date and 
   }
 });
 
-test("anchors relative weekday and yearless quotes without guessing a rollover or alternative", () => {
+test("uses the card date for a yearless month-day and leaves unanchored relative dates unresolved", () => {
   const evidence = ["다음 주 화요일에 물병을 가져오세요.", "12월 9일(수) 실내화를 가져오세요.", "1월 9일 색종이를 가져오세요.", "12월 9일 또는 10일에 우산을 가져오세요."];
   const sourceText = evidence.join("\n");
   const dates = ["다음 주 화요일", "12월 9일(수)", "1월 9일", "12월 9일"];
   const notice = normalizeNotice({ title: "안내", sourceText, grades: ["2"], items: evidence.map((quote, i) => ({
     kind: "supply", grades: ["2"], label: ["물병", "실내화", "색종이", "우산"][i], evidence: quote, dateText: dates[i], timeText: "",
   })) }, undefined, "2026-12-02");
-  assert.deepEqual(notice.items.map(({ dueDate }) => dueDate), ["2026-12-08", "2026-12-09", null, null]);
+  assert.deepEqual(notice.items.map(({ dueDate }) => dueDate), [null, "2026-12-09", null, null]);
   assert.equal(referenceDate("2026년 12월 2일(수)"), "2026-12-02");
+});
+
+test("marks relative deadlines and supplies for review until a notice date is present", () => {
+  const supplies = "내일 실내화를 가져오세요.";
+  const reply = "다음 주 금요일까지 동의서를 제출해 주세요.";
+  const range = "신청기간: 2026년 12월 2일부터 다음 주 금요일까지";
+  const raw = {
+    title: "2학년 안내", sourceText: [supplies, reply, range].join("\n"), grades: ["2"],
+    items: [
+      { kind: "supply", grades: ["2"], label: "실내화", evidence: supplies, dateText: "내일", timeText: "" },
+      { kind: "reply", grades: ["2"], label: "동의서 제출", evidence: reply, dateText: "다음 주 금요일", timeText: "" },
+      { kind: "reply", grades: ["2"], label: "신청", evidence: range, dateText: "2026년 12월 2일", timeText: "" },
+    ],
+  };
+  const card = (notice: Notice) => buildBag(
+    [{ id: 1, category: "학교", recipient: "all", notice }], [{ grade: "2" }], "2026-12-02",
+  ).map(({ item, group, date, review }) => [item.dateText, group, date, review]);
+  assert.deepEqual(card(normalizeNotice(raw, undefined, "2026-12-02")), [
+    ["내일", "week", null, true],
+    ["다음 주 금요일", "week", null, true],
+    ["다음 주 금요일", "week", null, true],
+  ]);
+  const unlabeled = normalizeNotice(raw, "행사 일정\n2026년 12월 2일\n" + raw.sourceText, "2026-12-02");
+  assert.ok(card(unlabeled).every(([, group, date, review]) => group === "week" && date === null && review));
+  assert.deepEqual(card(normalizeNotice(raw, "공지일: 2026년 12월 2일\n" + raw.sourceText, "2026-12-02")), [
+    ["내일", "bag", "2026-12-03", false],
+    ["다음 주 금요일", "later", "2026-12-11", false],
+    ["다음 주 금요일", "later", "2026-12-11", false],
+  ]);
+});
+
+test("labels the two measured A4 supply variants without masking missing items or quantities", () => {
+  const values = (supplies: string[]) => ({ grades: [], supplies, deadlines: [] });
+  const school = values(["실내화", "운동화"]);
+  const care = values(["우유팩3개"]);
+  assert.equal(photoSupplyWordingOnly(values(["실내화", "운동화착용"]), school), true);
+  assert.equal(photoSupplyWordingOnly(values(["깨끗한우유팩3개"]), care), true);
+  assert.equal(photoSupplyWordingOnly(values(["운동화착용"]), school), false);
+  assert.equal(photoSupplyWordingOnly(values(["깨끗한우유팩2개"]), care), false);
+  assert.equal(photoSupplyWordingOnly(care, care), false);
 });
 
 test("recovers all 14 home purchases from public notice 20 with grounded grade-specific items", () => {

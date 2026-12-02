@@ -22,6 +22,17 @@ export function measuredValues(notice: Notice): Values {
   });
 }
 
+export function photoSupplyWordingOnly(actual: Values, expected: Values) {
+  const variants = new Map([
+    ["운동화착용", "운동화"],
+    ["깨끗한우유팩3개", "우유팩3개"],
+  ]);
+  const canonical = sortedSet(actual.supplies.map((label) => variants.get(label) ?? label));
+  return actual.supplies.length === expected.supplies.length &&
+    JSON.stringify(actual.supplies) !== JSON.stringify(expected.supplies) &&
+    JSON.stringify(canonical) === JSON.stringify(expected.supplies);
+}
+
 export function matchedFields(actual: Values, expected: Values) {
   return fields.filter((field) => JSON.stringify(actual[field]) === JSON.stringify(expected[field]));
 }

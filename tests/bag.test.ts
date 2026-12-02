@@ -28,9 +28,10 @@ test("deduplicates the same bag item for the same child and retains both source 
   assert.deepEqual(rows[0].evidence.map(({ source }) => source.id), [1, 9]);
 });
 
-test("uses the card date for a grounded relative date and flags an ungrounded date", () => {
-  const sourceText = "2학년 준비물: 연필을 내일 가져오세요.";
-  const item = { kind: "supply", grades: ["2"], label: "연필", evidence: sourceText, dateText: "내일", timeText: "" };
+test("uses the notice date for a grounded relative date and flags an ungrounded date", () => {
+  const evidence = "2학년 준비물: 연필을 내일 가져오세요.";
+  const sourceText = "공지일: 2026년 12월 10일\n" + evidence;
+  const item = { kind: "supply", grades: ["2"], label: "연필", evidence, dateText: "내일", timeText: "" };
   const notice = normalizeNotice({ title: "준비물", sourceText, grades: ["2"], items: [item, { ...item, dateText: "12월 11일" }] }, undefined, exampleDay);
   const rows = buildBag([{ id: 1, category: "학교", recipient: "all", notice }], [{ grade: "2" }], exampleDay);
   assert.deepEqual(rows.map(({ group, date, review }) => [group, date, review]), [["bag", "2026-12-11", false], ["week", null, true]]);

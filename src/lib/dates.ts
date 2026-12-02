@@ -18,7 +18,7 @@ export function koreaToday(now = new Date()) {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", dateStyle: "short" }).format(now);
 }
 
-export function referenceDate(source: string) {
+export function referenceDate(source: string, allowStandalone = true) {
   const labeled = new Set<string>();
   const standalone = new Set<string>();
   const signed = new Set<string>();
@@ -36,11 +36,11 @@ export function referenceDate(source: string) {
       if (/학교장|교장|원장|센터장/.test(lines[index + 1] ?? "")) signed.add(date);
     }
   }
-  const candidates = labeled.size ? labeled : signed.size ? signed : standalone;
-  return candidates.size === 1 ? [...candidates][0] : null;
+  const candidates = labeled.size ? labeled : signed.size ? signed : allowStandalone ? standalone : null;
+  return candidates?.size === 1 ? [...candidates][0] : null;
 }
 
-export function resolveDate(value: string, reference: string | null, evidence = value): string | null {
+export function resolveDate(value: string, reference: string | null, evidence = value, published = reference): string | null {
   const text = value.trim().replace(/\s*\([일월화수목금토](?:요일)?\)$/, "");
   if (/(?:또는|혹은|중\s*하나|[~～])/.test(text)) return null;
   const full = text.match(fullDate);
@@ -57,8 +57,8 @@ export function resolveDate(value: string, reference: string | null, evidence = 
     // Without a stated year, a date before the notice could belong to a different year.
     return date && (explicit.length || !reference || date >= reference) ? date : null;
   }
-  if (!reference || !validDate(reference)) return null;
-  const base = new Date(reference + "T00:00:00Z");
+  if (!published || !validDate(published)) return null;
+  const base = new Date(published + "T00:00:00Z");
   const relative = text.match(/^(오늘|내일|모레)(?:까지|에)?$/);
   const nextWeek = text.match(/^(이번|다음)\s*주\s*([일월화수목금토])요일(?:까지|에)?$/);
   let offset: number;
@@ -91,9 +91,9 @@ export function hasAlternativeDate(evidence: string) {
 }
 
 // null means the cited text does not contain an application window.
-export function replyDeadline(scope: string, reference: string | null, quotedDate: string) {
+export function replyDeadline(scope: string, reference: string | null, quotedDate: string, published = reference) {
   const unresolved = { date: null, time: null, dateText: "", timeText: "" };
-  const candidates: (typeof unresolved | { date: string; time: string | null; dateText: string; timeText: string })[] = [];
+  const candidates: { date: string | null; time: string | null; dateText: string; timeText: string }[] = [];
   let followsPeriodHeading = false;
   let nonReplyDate = false;
   let hasReplyDate = false;
@@ -118,7 +118,7 @@ export function replyDeadline(scope: string, reference: string | null, quotedDat
       hasReplyDate ||= Boolean(quotedDate && line.includes(quotedDate));
       continue;
     }
-    const start = resolveDate(range.start, reference, line);
+    const start = resolveDate(range.start, reference, line, published);
     const end = new RegExp(String.raw`^\s*(?<day>${dateToken})${weekdayToken}\s*(?:[,，]?\s*(?<clock>${clockToken}))?`, "u").exec(range.tail)?.groups;
     const clockOnly = range.startTime && new RegExp(String.raw`^\s*(?<clock>${clockToken})\s*(?:까지|$)`, "u").exec(range.tail)?.groups;
     if (!end && !clockOnly) return unresolved;
@@ -126,7 +126,7 @@ export function replyDeadline(scope: string, reference: string | null, quotedDat
     const day = end?.day ?? range.start;
     const clock = end?.clock ?? (clockOnly ? clockOnly.clock : "");
     const dayOnly = day.match(/^(\d{1,2})\s*(?:일|\.)$/);
-    let date = resolveDate(day, reference, line);
+    let date = resolveDate(day, reference, line, published);
     if (start && dayOnly) {
       date = isoDate(Number(start.slice(0, 4)), Number(start.slice(5, 7)), Number(dayOnly[1]));
     } else if (start && !day.match(fullDate)) {
@@ -137,7 +137,7 @@ export function replyDeadline(scope: string, reference: string | null, quotedDat
       }
     }
     if (start && date && date < start) date = null;
-    candidates.push(date ? { date, time: resolveTime(clock), dateText: day, timeText: clock } : unresolved);
+    candidates.push({ date, time: date ? resolveTime(clock) : null, dateText: day, timeText: clock });
   }
   if (candidates.length > 1 || (nonReplyDate && !hasReplyDate && !candidates.length)) return unresolved;
   return candidates[0] ?? null;

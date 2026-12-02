@@ -4,7 +4,7 @@ import publicNotices from "../fixtures/public-notices/manifest.json";
 import syntheticNotices from "../fixtures/manifest.json";
 import { analyzeWithGemini, defaultModel, GeminiError, imageMimeType, type Input } from "../src/lib/gemini";
 import { noticeSchema } from "../src/lib/schema";
-import { expectedValues, fields, matchedFields, measuredValues, type Values } from "./notice-score";
+import { expectedValues, fields, matchedFields, measuredValues, photoSupplyWordingOnly, type Values } from "./notice-score";
 
 const fixtures = new URL("../fixtures/", import.meta.url);
 const fixturePath = (path: string) => fileURLToPath(new URL(path, fixtures));
@@ -102,8 +102,7 @@ async function main() {
       }
       const actual = measuredValues(notice);
       const correct = matchedFields(actual, sample.expected);
-      const supplyWordingOnly = sample.suite === "photo" && sample.id === "care" &&
-        actual.supplies.length === 1 && actual.supplies[0] === "깨끗한우유팩3개";
+      const supplyWordingOnly = sample.suite === "photo" && photoSupplyWordingOnly(actual, sample.expected);
       result = { ...sample, actual, correct, elapsedMs: Math.round(elapsedMs), ...(supplyWordingOnly ? { supplyWordingOnly } : {}) };
     } catch (error) {
       const message = error instanceof GeminiError ? error.message
@@ -136,10 +135,15 @@ async function main() {
     lines.push(`| ${label} | ${summary.completed}/${summary.count} | ${cells.join(" | ")} | ${timing.join(" | ")} |`);
   }
   lines.push("", "분석 시간은 요청 시작부터 응답 검증까지 걸린 시간의 합이다. 요청 간격과 재시도 대기는 제외했다. 중앙값과 최대값은 유효 응답 기준이다.");
-  if (details.some(({ supplyWordingOnly }) => supplyWordingOnly)) {
-    lines.push("", "돌봄 사진의 ‘깨끗한 우유팩 3개’는 수량과 물품이 일치하는 표기 차이 1건이다. 표에는 원래 완전 일치 점수를 실었다.");
+  const wording = details.filter(({ supplyWordingOnly }) => supplyWordingOnly);
+  if (wording.length) {
+    lines.push("", `A4 사진 준비물의 불일치 중 ${wording.length}건은 물품·수량이 일치하는 표기 차이다. 표의 완전 일치 점수와 별도로 표시한다.`);
+    for (const { title, actual, expected } of wording) {
+      const differing = actual?.supplies.filter((label) => !expected.supplies.includes(label)).join(", ");
+      lines.push("", `- ${title} · 결과 ‘${differing}’, 기준 답 ‘${expected.supplies.filter((label) => !actual?.supplies.includes(label)).join(", ")}’`);
+    }
   }
-  lines.push("", `공지별 정답·분석 결과·소요 시간은 [gemini-results.json](<${fixturePath("public-notices/gemini-results.json")}>)에 있다.`, "");
+  lines.push("", "공지별 정답·분석 결과·소요 시간은 [gemini-results.json](./gemini-results.json)에 있다.", "");
   await writeFile(fixturePath("public-notices/gemini-results.json"), JSON.stringify({ model, runAt, overall, bySuite, details }, null, 2) + "\n");
   await writeFile(fixturePath("public-notices/gemini-results.md"), lines.join("\n"));
   if (overall.completed < overall.count) process.exitCode = 1;
